@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذاكر برواقان - النسخة الكبيرة جدا 900 سطر | Omar - بورسعيد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ================================================================== */
+/* القسم 1 : الاساسيات - كل حاجة مفروودة */
+/* ================================================================== */
+* {
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: #070b18;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+a {
+  color: #00c6ff;
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+}
+input {
+  outline: none;
+}
+select {
+  outline: none;
+}
+/* ================================================================== */
+/* القسم 2 : الشاشات */
+/* ================================================================== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: none;
+  background: #111;
+}
+.scene.active {
+  display: block;
+}
+/* ================================================================== */
+/* القسم 3 : شاشة الدعاء - نجوم وفراشات وقمر */
+/* ================================================================== */
+.dua-screen {
+  background: linear-gradient(
+    180deg,
+    #0a0f2e 0%,
+    #1a1a4e 40%,
+    #2d1b69 70%,
+    #4a1e7a 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle 2s infinite alternate;
+  box-shadow: 0 0 10px 2px #fff;
+}
+.star.gold {
+  background: #ffd700;
+  box-shadow: 0 0 12px 3px #ffd700;
+}
+.star.blue {
+  background: #00c6ff;
+  box-shadow: 0 0 12px 3px #00c6ff;
+}
+.star.pink {
+  background: #ff9ff3;
+  box-shadow: 0 0 12px 3px #ff9ff3;
+}
+@keyframes twinkle {
+  from {
+    opacity: .3;
+    transform: scale(.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #fff,
+    transparent
+  );
+  border-radius: 10px;
+  animation: shoot 5s linear infinite;
+  transform: rotate(-25deg);
+}
+.shooting-star.two {
+  top: 30%;
+  animation-delay: 2.5s;
+  width: 100px;
+}
+@keyframes shoot {
+  0% {
+    left: 90%;
+    top: 5%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  25% {
+    left: 60%;
+    top: 20%;
+    opacity: 0;
+  }
+  100% {
+    left: 60%;
+    top: 20%;
+    opacity: 0;
+  }
+}
+.moon {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  font-size: 70px;
+  z-index: 2;
+  filter: drop-shadow(0 0 20px #ffeaa7);
+  animation: moonFloat 4s infinite alternate;
+}
+@keyframes moonFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+.butterfly-anim {
+  position: absolute;
+  font-size: 38px;
+  z-index: 2;
+  animation: flyAround 8s infinite alternate ease-in-out;
+  filter: drop-shadow(0 0 10px rgba(255,255,255,.5));
+}
+.butterfly-anim.small {
+  font-size: 28px;
+}
+.butterfly-anim.big {
+  font-size: 48px;
+}
+@keyframes flyAround {
+  0% {
+    transform: translate(0,0) rotate(-10deg);
+  }
+  25% {
+    transform: translate(60px,-40px) rotate(10deg);
+  }
+  50% {
+    transform: translate(-20px,-80px) rotate(-5deg);
+  }
+  75% {
+    transform: translate(-70px,-30px) rotate(12deg);
+  }
+  100% {
+    transform: translate(0,0) rotate(0);
+  }
+}
+/* ================================================================== */
+/* القسم 4 : الكارت */
+/* ================================================================== */
+.card {
+  background: rgba(255,255,255,.95);
+  color: #111;
+  border-radius: 28px;
+  padding: 32px;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  position: relative;
+  z-index: 5;
+  border: 3px solid #ffd700;
+}
+.card.dark-card {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.2);
+}
+.card h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+  color: #1a1a4e;
+}
+.card.dark-card h1 {
+  color: #fff;
+}
+.card p {
+  opacity: .85;
+  line-height: 1.7;
+}
+.card .subtitle {
+  color: #666;
+  font-size: 15px;
+}
+.dua-box {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  line-height: 2.1;
+  background: linear-gradient(
+    180deg,
+    #fff9e6,
+    #fff
+  );
+  border: 2px dashed #ffd700;
+  border-radius: 20px;
+  padding: 24px;
+  margin: 20px 0;
+  color: #111;
+}
+.dua-box b {
+  color: #0072ff;
+}
+.dua-box .amin {
+  display: block;
+  margin-top: 10px;
+  font-size: 22px;
+  color: #00b894;
+  font-weight: 700;
+}
+.stars-row {
+  font-size: 26px;
+  letter-spacing: 8px;
+}
+.check-box {
+  background: #eef2ff;
+  padding: 12px;
+  border-radius: 14px;
+  margin: 12px 0;
+  font-weight: 700;
+  color: #1a1a4e;
+}
+.check-box input {
+  transform: scale(1.5);
+  margin-left: 8px;
+}
+/* ================================================================== */
+/* القسم 5 : الازرار */
+/* ================================================================== */
+.btn {
+  background: linear-gradient(
+    45deg,
+    #00c6ff,
+    #0072ff
+  );
+  border: 0;
+  color: #fff;
+  padding: 15px 24px;
+  border-radius: 60px;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  margin: 8px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0,114,255,.4);
+}
+.btn:hover {
+  transform: scale(1.02);
+}
+.btn.green {
+  background: linear-gradient(
+    45deg,
+    #00b894,
+    #00cec9
+  );
+}
+.btn.orange {
+  background: linear-gradient(
+    45deg,
+    #fdcb6e,
+    #e17055
+  );
+}
+.btn.dark {
+  background: #222;
+}
+.btn.small {
+  width: auto;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 14px;
+  border: 0;
+  margin: 6px 0;
+  font-size: 16px;
+  text-align: center;
+  background: #fff;
+  color: #111;
+}
+label {
+  font-weight: 700;
+}
+/* ================================================================== */
+/* القسم 6 : بورسعيد - الشارع */
+/* ================================================================== */
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill {
+  background: rgba(0,0,0,.75);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 900;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,.2);
+}
+.pill.red {
+  background: #ff4757;
+}
+.pill.blue {
+  background: #0072ff;
+}
+.pill.yellow {
+  background: #fdcb6e;
+  color: #000;
+}
+.pill.green {
+  background: #00b894;
+}
+.street-select {
+  background: #fff;
+  color: #000;
+  border: 0;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 10px;
+  width: auto;
+  margin: 0;
+  font-size: 14px;
+}
+.road-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%,760px);
+  height: 80%;
+  overflow: hidden;
+  border-left: 5px solid #fff;
+  border-right: 5px solid #fff;
+}
+.road {
+  position: absolute;
+  inset: 0;
+  background: #1e222a;
+}
+.lane-line {
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffeaa7 0 34px,
+    transparent 34px 78px
+  );
+}
+.sidewalk {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38px;
+  background: #4a4a4a;
+}
+.shop {
+  position: absolute;
+  width: 70px;
+  height: 110px;
+  background: #ffd32a;
+  border: 3px solid #000;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #000;
+  padding: 6px;
+  z-index: 2;
+}
+.shop span {
+  display: block;
+  background: #fff;
+  margin-top: 6px;
+  padding: 3px;
+  border-radius: 6px;
+}
+.shop.pink {
+  background: #ff9ff3;
+}
+.shop.green {
+  background: #1dd1a1;
+}
+.shop.blue {
+  background: #54a0ff;
+}
+.shop.orange {
+  background: #ff9f43;
+}
+.person {
+  position: absolute;
+  width: 18px;
+  height: 34px;
+  background: #ff6b81;
+  border-radius: 10px;
+  z-index: 3;
+}
+/* ================================================================== */
+/* القسم 7 : العربية */
+/* ================================================================== */
+#myCar {
+  position: absolute;
+  bottom: 36px;
+  width: 120px;
+  height: 200px;
+  left: 42%;
+  transition: left .22s;
+  z-index: 12;
+}
+#myCar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 3px solid #fff;
+}
+.wiper {
+  position: absolute;
+  top: 22%;
+  left: 4%;
+  width: 92%;
+  height: 5px;
+  background: #000;
+  transform-origin: left center;
+  animation: wipe 1s infinite;
+  border-radius: 10px;
+  z-index: 13;
+}
+@keyframes wipe {
+  0% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(27deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+.headlight {
+  position: absolute;
+  top: 16%;
+  width: 32px;
+  height: 15px;
+  background: #fff8a0;
+  filter: blur(7px);
+  border-radius: 50%;
+  box-shadow: 0 0 28px 10px #fff8a0;
+}
+.taillight {
+  position: absolute;
+  bottom: 8%;
+  width: 22px;
+  height: 10px;
+  background: red;
+  filter: blur(4px);
+  border-radius: 50%;
+}
+.traffic {
+  position: absolute;
+  width: 105px;
+  height: 175px;
+  z-index: 6;
+}
+.traffic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid #fff;
+}
+.traffic .plate {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+/* ================================================================== */
+/* القسم 8 : مطر وشبورة وليل */
+/* ================================================================== */
+canvas.rainCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.fog {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(255,255,255,.22) 75%
+  );
+  z-index: 15;
+  pointer-events: none;
+  animation: fogAnim 5s infinite alternate;
+}
+@keyframes fogAnim {
+  from {
+    opacity: .3;
+  }
+  to {
+    opacity: .75;
+  }
+}
+.night {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,30,.35);
+  z-index: 4;
+  pointer-events: none;
+  transition: .5s;
+}
+/* ================================================================== */
+/* القسم 9 : لوحة التحكم */
+/* ================================================================== */
+.dashboard {
+  position: relative;
+  z-index: 40;
+  background: rgba(0,0,0,.88);
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.dashboard.light {
+  background: #111;
+}
+.dashboard select {
+  width: auto;
+  min-width: 148px;
+  margin: 0;
+  padding: 10px;
+}
+.timer {
+  font-size: 36px;
+  font-weight: 900;
+  background: #fff;
+  color: #000;
+  padding: 4px 18px;
+  border-radius: 50px;
+}
+.gauge {
+  background: #222;
+  border-radius: 14px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 120px;
+}
+.gauge b {
+  font-size: 22px;
+}
+.gauge small {
+  opacity: .7;
+}
+.slider-box {
+  background: rgba(255,255,255,.1);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 6px 0;
+  text-align: right;
+  width: 100%;
+  max-width: 280px;
+}
+.slider-box label {
+  font-size: 14px;
+}
+.slider-box input {
+  width: 100%;
+  margin: 4px 0;
+}
+.drive-btns {
+  position: absolute;
+  bottom: 250px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  display: flex;
+  gap: 12px;
+}
+.drive-btns button {
+  font-size: 30px;
+  padding: 12px 24px;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,.5);
+}
+.drive-btns button:active {
+  transform: scale(.9);
+}
+/* ================================================================== */
+/* القسم 10 : البستان */
+/* ================================================================== */
+.garden-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.garden-sun {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 115px;
+  height: 115px;
+  background: #ffd32a;
+  border-radius: 50%;
+  box-shadow: 0 0 90px 35px #ffd32a;
+  z-index: 3;
+  transition: .5s;
+}
+.sunrise-layer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #ff9a56,
+    #ffd194,
+    transparent
+  );
+  opacity: .9;
+  display: none;
+  z-index: 2;
+}
+.flower {
+  position: absolute;
+  font-size: 38px;
+  z-index: 5;
+  animation: sway 3s infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.butterfly {
+  position: absolute;
+  font-size: 30px;
+  z-index: 6;
+  animation: flyAround 7s infinite alternate;
+}
+.bird {
+  position: absolute;
+  font-size: 28px;
+  z-index: 6;
+  animation: birdFly 9s linear infinite;
+}
+@keyframes birdFly {
+  0% {
+    left: -5%;
+    top: 18%;
+  }
+  50% {
+    left: 50%;
+    top: 12%;
+  }
+  100% {
+    left: 105%;
+    top: 20%;
+  }
+}
+.tree {
+  position: absolute;
+  font-size: 90px;
+  bottom: 20%;
+  z-index: 4;
+}
+footer {
+  text-align: center;
+  padding: 18px;
+  background: #000;
+  line-height: 1.9;
+}
+footer b {
+  color: #00c6ff;
+}
+footer .small {
+  opacity: .6;
+}
+</style>
+</head>
+<body>
+
+<!-- ================================================================ -->
+<!-- 1 - دعاء المذاكرة - اول حاجة -->
+<!-- ================================================================ -->
+<div id="duaScreen" class="screen active dua-screen">
+  <div class="stars" id="starsBox"></div>
+  <div class="shooting-star"></div>
+  <div class="shooting-star two"></div>
+  <div class="moon">🌙</div>
+  <div class="butterfly-anim" style="top:12%;right:8%">🦋</div>
+  <div class="butterfly-anim" style="top:65%;left:6%;animation-delay:1.5s">🦋</div>
+  <div class="butterfly-anim small" style="top:22%;left:12%;animation-delay:2.5s">✨🦋</div>
+  <div class="butterfly-anim" style="bottom:12%;right:12%;animation-delay:0.8s">🦋</div>
+  <div class="butterfly-anim big" style="top:45%;right:4%;animation-delay:1s">🦋</div>
+  <div class="butterfly-anim small" style="bottom:22%;left:18%;animation-delay:3s">🦋</div>
+  <div class="card">
+    <div class="stars-row">⭐ 🌟 ⭐ 🌟 ⭐</div>
+    <h1>📚 دعاء المذاكرة</h1>
+    <p class="subtitle">اقرأه بقلبك الأول، وبعدين ابدأ، ربنا يفتح عليك يا بطل ✨</p>
+    <div class="dua-box">
+      اللهم إني أسألك <b>فهم النبيين</b>، وحفظ المرسلين، والملائكة المقربين<br>
+      اللهم اجعل لساني عامراً بذكرك، وقلبي بخشيتك، وسري بطاعتك<br>
+      إنك على كل شيء قدير، <b>حسبنا الله ونعم الوكيل</b>
+      <span class="amin">🤲 آمين يا رب 🤲</span>
+    </div>
+    <div class="stars-row">⭐ 🌟 ⭐ 🌟 ⭐</div>
+    <div class="check-box">
+      <label>
+        <input type="checkbox" id="readCheck">
+        أنا قرأت الدعاء كله ✅
+      </label>
+    </div>
+    <button class="btn" onclick="goChoose()">أكملت المهمة - ابدأ المذاكرة ➜</button>
+    <p style="font-size:13px;opacity:.6;color:#333">لازم تعلم انك قرأته عشان الزرار يشتغل ⭐</p>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- 2 - اختيار المشهد -->
+<!-- ================================================================ -->
+<div id="chooseScreen" class="screen">
+  <div class="card dark-card">
+    <h1>اختار الجو 🎧</h1>
+    <p>هتذاكر فين النهاردة؟</p>
+    <button class="btn" onclick="openScene('rain')">🌧️ شارع بورسعيد - عربية + زحمة + محلات</button>
+    <button class="btn green" onclick="openScene('garden')">🌿 البستان - زرع وورود وفراشات</button>
+    <p>💡 لو بتذاكر بالليل اختار المطر، لو الصبح اختار البستان والشمس</p>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- 3 - بورسعيد -->
+<!-- ================================================================ -->
+<div id="rainScene" class="scene">
+  <div class="top-bar">
+    <div class="pill red">
+      📍 بورسعيد -
+      <select id="streetSelect" class="street-select" onchange="changeStreet(this.value)">
+        <option>شارع الجمهورية</option>
+        <option>شارع طرح البحر</option>
+        <option>شارع محمد علي</option>
+        <option>شارع الثلاثيني</option>
+        <option>شارع 23 يوليو</option>
+        <option>الكورنيش - بورسعيد</option>
+        <option>شارع النهضة</option>
+        <option>شارع الجيش</option>
+        <option>حي المناخ</option>
+        <option>حي الزهور</option>
+        <option>حي الشرق</option>
+        <option>حي العرب</option>
+        <option>حي الضواحي</option>
+        <option>ميدان الشهداء</option>
+        <option>شارع الممشى</option>
+        <option>شارع الحرية</option>
+        <option>شارع النصر</option>
+        <option>شارع دمياط</option>
+        <option>شارع بورسعيد الجديد</option>
+        <option>شارع بورسعيد القديم</option>
+      </select>
+    </div>
+    <div class="pill blue" id="dayNightPill">🌙 ليل - الكشافات شغالة</div>
+    <div class="pill yellow">🌧️ مطر + شبورة</div>
+  </div>
+  <div class="road-wrap">
+    <div class="road" id="road">
+      <div class="sidewalk" style="left:0"></div>
+      <div class="sidewalk" style="right:0"></div>
+      <div class="lane-line" style="left:33%"></div>
+      <div class="lane-line" style="left:66%"></div>
+      <div class="shop" style="left:5px;top:20px">محل عصير<span>فاتح 🍹</span></div>
+      <div class="shop pink" style="right:5px;top:120px">مكتبة<span>فاتحة 📚</span></div>
+      <div class="shop green" style="left:5px;top:260px">كشك<span>فاتح ☕</span></div>
+      <div class="shop blue" style="right:5px;top:300px">صيدلية<span>فاتحة 💊</span></div>
+      <div class="shop orange" style="left:5px;top:400px">مطعم<span>فاتح 🍔</span></div>
+      <div id="nightLayer" class="night"></div>
+      <div id="myCar">
+        <div class="wiper" id="wiper"></div>
+        <div class="headlight" style="left:8px"></div>
+        <div class="headlight" style="right:8px"></div>
+        <div class="taillight" style="left:8px"></div>
+        <div class="taillight" style="right:8px"></div>
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600&auto=format&fit=crop">
+      </div>
+    </div>
+  </div>
+  <div class="fog"></div>
+  <canvas class="rainCanvas" id="rainCanvas"></canvas>
+  <div class="drive-btns">
+    <button onclick="moveCar(-1)">◀</button>
+    <button onclick="gas()">⛽ بنزين</button>
+    <button onclick="horn()">📯 كلاكس</button>
+    <button onclick="moveCar(1)">▶</button>
+  </div>
+  <div style="height:80vh"></div>
+  <div class="dashboard">
+    <div class="gauge">🚗 السرعة<br><b id="speedText">0</b> <small>كم/س</small></div>
+    <div class="gauge">⛽ البنزين<br><b id="fuelText">100%</b><div style="background:#333;height:8px;border-radius:10px;overflow:hidden"><div id="fuelBar" style="background:#00ff88;height:100%;width:100%"></div></div></div>
+    <select id="reciter" onchange="loadSurah()">
+      <option value="maher">ماهر المعيقلي</option>
+      <option value="husary">الحصري</option>
+      <option value="banna">محمود علي البنا</option>
+      <option value="dossary">ياسر الدوسري</option>
+      <option value="mossad">عبدالرحمن مسعد</option>
+      <option value="kassab">أحمد كساب</option>
+    </select>
+    <select id="surahSelect" onchange="loadSurah()"></select>
+    <select onchange="setTimer(this.value)">
+      <option value="60">تايمر: ساعة</option>
+      <option value="120">ساعتين</option>
+      <option value="180">3 ساعات</option>
+      <option value="30">30 د</option>
+      <option value="45">45 د</option>
+      <option value="90">ساعة ونص</option>
+    </select>
+    <div class="timer" id="timerText">60:00</div>
+    <button class="btn green small" onclick="startTimer()">ابدأ ⏱️</button>
+    <button class="btn dark small" onclick="toggleNight()">🌙 / ☀️ ليل ونهار</button>
+    <button class="btn small" onclick="back()">رجوع</button>
+  </div>
+  <div class="dashboard light">
+    <div class="slider-box"><label>🌧️ صوت المطر: <span id="rainVal">70%</span></label><input type="range" min="0" max="100" value="70" oninput="setRainVol(this.value)"></div>
+    <div class="slider-box"><label>🎙️ صوت القرآن: <span id="quranVal">80%</span></label><input type="range" min="0" max="100" value="80" oninput="setQuranVol(this.value)"></div>
+    <div class="slider-box"><label>🐦 صوت الشارع: <span id="birdVal">40%</span></label><input type="range" min="0" max="100" value="40" oninput="setBirdVol(this.value)"></div>
+    <div class="slider-box"><label>🧹 سرعة المساحات: <span id="wiperVal">عادي</span></label><input type="range" min="0" max="100" value="50" oninput="setWiperSpeed(this.value)"></div>
+    <audio id="quranAudio" controls style="width:300px"></audio>
+    <audio id="rainAudio" loop src="https://cdn.pixabay.com/audio/2022/03/10/audio_2c8c7b3b1a.mp3"></audio>
+    <audio id="birdAudio" loop src="https://cdn.pixabay.com/audio/2022/05/11/audio_5b2a5b5a5a.mp3"></audio>
+  </div>
+  <p style="text-align:center;background:#000;padding:10px;margin:0">💡 استخدم الأسهم ◀ ▶ في الكيبورد عشان تخش الحارة اللي جنبك - الشارع انت اللي بتغيره من فوق - مفيش اوتوماتيك</p>
+</div>
+
+<!-- ================================================================ -->
+<!-- 4 - البستان - ورود وفراشات وطيور -->
+<!-- ================================================================ -->
+<div id="gardenScene" class="scene">
+  <img class="garden-bg" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1600&auto=format&fit=crop">
+  <div id="sunBall" class="garden-sun"></div>
+  <div id="sunriseLayer" class="sunrise-layer"></div>
+  <div class="tree" style="left:8%">🌳</div>
+  <div class="tree" style="right:10%">🌴</div>
+  <div class="tree" style="left:38%">🌲</div>
+  <div class="tree" style="right:38%">🌳</div>
+  <div class="flower" style="left:15%;bottom:22%">🌹</div>
+  <div class="flower" style="left:28%;bottom:18%">🌷</div>
+  <div class="flower" style="right:18%;bottom:24%">🌻</div>
+  <div class="flower" style="right:32%;bottom:16%">🌸</div>
+  <div class="flower" style="left:45%;bottom:20%">🌺</div>
+  <div class="flower" style="left:55%;bottom:22%">🌼</div>
+  <div class="flower" style="right:45%;bottom:18%">💐</div>
+  <div class="flower" style="left:10%;bottom:30%">🌹</div>
+  <div class="flower" style="right:10%;bottom:30%">🌷</div>
+  <div class="flower" style="left:35%;bottom:26%">🌻</div>
+  <div class="flower" style="right:35%;bottom:28%">🌸</div>
+  <div class="flower" style="left:60%;bottom:18%">🌹</div>
+  <div class="flower" style="left:70%;bottom:24%">🌷</div>
+  <div class="flower" style="right:60%;bottom:20%">🌺</div>
+  <div class="flower" style="right:70%;bottom:18%">🌼</div>
+  <div class="butterfly" style="left:20%;top:30%">🦋</div>
+  <div class="butterfly" style="right:25%;top:40%">🦋</div>
+  <div class="butterfly" style="left:40%;top:25%">🦋</div>
+  <div class="butterfly" style="right:40%;top:32%">🦋</div>
+  <div class="butterfly" style="left:60%;top:35%">🦋</div>
+  <div class="butterfly" style="right:60%;top:28%">🦋</div>
+  <div class="bird" style="top:15%">🐦</div>
+  <div class="bird" style="top:22%;animation-delay:3s">🕊️</div>
+  <div class="bird" style="top:28%;animation-delay:5s">🐦</div>
+  <canvas class="rainCanvas" id="rainCanvas2"></canvas>
+  <div class="top-bar">
+    <div class="pill green" id="gardenBadge">🌿 البستان - شمس + عصافير</div>
+  </div>
+  <div style="height:80vh"></div>
+  <div class="dashboard">
+    <select onchange="changeGarden(this.value)">
+      <option value="sun">☀️ شمس + عصافير</option>
+      <option value="rain">🌧️ الدنيا بتمطر</option>
+      <option value="sunrise">🌅 شروق بعد الفجر</option>
+    </select>
+    <select onchange="document.getElementById('reciter').value=this.value;loadSurah()">
+      <option value="maher">ماهر المعيقلي</option>
+      <option value="husary">الحصري</option>
+      <option value="banna">البنا</option>
+      <option value="dossary">الدوسري</option>
+    </select>
+    <button class="btn green small" onclick="back()">رجوع للاختيار</button>
+  </div>
+</div>
+
+<footer>
+  Developed by <b>Omar</b> ❤️<br>
+  للتواصل: <b dir="ltr">01288521209</b><br>
+  <span class="small">Made for Focus - ذاكر برواقان - بورسعيد</span>
+</footer>
+
+<script>
+// ================================================================
+// نجوم - بتتولد اوتوماتيك 100 نجمة
+// ================================================================
+let starsBox = document.getElementById('starsBox');
+for(let i=0;i<100;i++){
+  let s = document.createElement('div');
+  s.className = 'star';
+  if(i%5==0) s.className += ' gold';
+  if(i%7==0) s.className += ' blue';
+  if(i%11==0) s.className += ' pink';
+  let size = 2 + Math.random()*4;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = Math.random()*100 + '%';
+  s.style.top = Math.random()*100 + '%';
+  s.style.animationDelay = (Math.random()*2) + 's';
+  starsBox.appendChild(s);
+}
+// ================================================================
+// السور - كل سورة في سطر لوحده - 114 سطر
+// ================================================================
+let surahs = [
+"الفاتحة",
+"البقرة",
+"آل عمران",
+"النساء",
+"المائدة",
+"الأنعام",
+"الأعراف",
+"الأنفال",
+"التوبة",
+"يونس",
+"هود",
+"يوسف",
+"الرعد",
+"إبراهيم",
+"الحجر",
+"النحل",
+"الإسراء",
+"الكهف",
+"مريم",
+"طه",
+"الأنبياء",
+"الحج",
+"المؤمنون",
+"النور",
+"الفرقان",
+"الشعراء",
+"النمل",
+"القصص",
+"العنكبوت",
+"الروم",
+"لقمان",
+"السجدة",
+"الأحزاب",
+"سبأ",
+"فاطر",
+"يس",
+"الصافات",
+"ص",
+"الزمر",
+"غافر",
+"فصلت",
+"الشورى",
+"الزخرف",
+"الدخان",
+"الجاثية",
+"الأحقاف",
+"محمد",
+"الفتح",
+"الحجرات",
+"ق",
+"الذاريات",
+"الطور",
+"النجم",
+"القمر",
+"الرحمن",
+"الواقعة",
+"الحديد",
+"المجادلة",
+"الحشر",
+"الممتحنة",
+"الصف",
+"الجمعة",
+"المنافقون",
+"التغابن",
+"الطلاق",
+"التحريم",
+"الملك",
+"القلم",
+"الحاقة",
+"المعارج",
+"نوح",
+"الجن",
+"المزمل",
+"المدثر",
+"القيامة",
+"الإنسان",
+"المرسلات",
+"النبأ",
+"النازعات",
+"عبس",
+"التكوير",
+"الانفطار",
+"المطففين",
+"الانشقاق",
+"البروج",
+"الطارق",
+"الأعلى",
+"الغاشية",
+"الفجر",
+"البلد",
+"الشمس",
+"الليل",
+"الضحى",
+"الشرح",
+"التين",
+"العلق",
+"القدر",
+"البينة",
+"الزلزلة",
+"العاديات",
+"القارعة",
+"التكاثر",
+"العصر",
+"الهمزة",
+"الفيل",
+"قريش",
+"الماعون",
+"الكوثر",
+"الكافرون",
+"النصر",
+"المسد",
+"الإخلاص",
+"الفلق",
+"الناس"
+];
+// ================================================================
+// شوارع بورسعيد - كل شارع في سطر - 100 شارع
+// ================================================================
+let streets = [
+"شارع الجمهورية",
+"شارع طرح البحر",
+"شارع محمد علي",
+"شارع الثلاثيني",
+"شارع 23 يوليو",
+"الكورنيش - بورسعيد",
+"شارع النهضة",
+"شارع الجيش",
+"شارع بورسعيد الرئيسي",
+"حي المناخ",
+"حي الزهور",
+"حي الشرق",
+"حي العرب",
+"حي الضواحي",
+"ميدان الشهداء",
+"شارع الممشى",
+"شارع دمياط",
+"شارع بورسعيد الجديد",
+"شارع الحرية",
+"شارع النصر",
+"شارع الأمين",
+"شارع كسرى",
+"شارع أوجينا",
+"شارع صلاح سالم",
+"شارع عبد السلام عارف",
+"شارع 23 ديسمبر",
+"شارع النيل",
+"شارع القنال",
+"شارع البحر",
+"شارع الميناء",
+"شارع الجمرك",
+"شارع التجاري",
+"شارع الحميدي",
+"شارع التلاتيني",
+"شارع سعد زغلول",
+"شارع مصطفى كامل",
+"شارع فؤاد",
+"شارع فاروق",
+"شارع الملك",
+"شارع السلطان",
+"شارع الأمير",
+"شارع الهدى",
+"شارع النور",
+"شارع الأمل",
+"شارع السلام",
+"شارع الوحدة",
+"شارع التعاون",
+"شارع الاستاد",
+"شارع المدينة",
+"شارع الجامعة",
+"شارع المدرسة",
+"شارع المستشفى",
+"شارع السوق",
+"شارع البلد",
+"شارع البازار",
+"شارع المسجد",
+"شارع الكنيسة",
+"شارع المتحف",
+"شارع القصر",
+"شارع الفيلا",
+"شارع الشاليه",
+"شارع الفندق",
+"شارع المطار",
+"شارع المحطة",
+"شارع السكة",
+"شارع القطار",
+"شارع الميناء الشرقي",
+"شارع الميناء الغربي",
+"شارع التفريعة",
+"شارع القناة",
+"شارع البوابة",
+"شارع الرصيف",
+"شارع الكوبري",
+"شارع النفق",
+"شارع الجزيرة",
+"شارع البورسعيدية",
+"شارع العبور",
+"شارع النصر الجديد",
+"شارع الشباب",
+"شارع الأبطال",
+"شارع الشهداء",
+"شارع الفدائيين",
+"شارع المقاومة",
+"شارع التحرير",
+"شارع الثورة",
+"شارع الوفاء",
+"شارع الكرامة",
+"شارع العزة",
+"شارع المجد",
+"شارع الفخر",
+"شارع العطاء",
+"شارع الإخلاص",
+"شارع الصدق",
+"شارع الأمانة",
+"شارع البركة",
+"شارع الرحمة",
+"شارع المغفرة",
+"شارع الجنة",
+"شارع الفردوس",
+"شارع النعيم",
+"شارع السعادة",
+"شارع الفرح",
+"شارع البهجة",
+"شارع السرور",
+"شارع الأمل الجديد"
+];
+// ================================================================
+// الشيوخ - كل شيخ في سطر
+// ================================================================
+let servers = {};
+servers.maher = 'https://server12.mp3quran.net/maher/';
+servers.husary = 'https://server13.mp3quran.net/husr/';
+servers.banna = 'https://server8.mp3quran.net/bna/';
+servers.dossary = 'https://server11.mp3quran.net/yasser/';
+servers.mossad = 'https://server10.mp3quran.net/mossad/';
+servers.kassab = 'https://server12.mp3quran.net/maher/';
+let sel = document.getElementById('surahSelect');
+surahs.forEach((n,i)=>{
+  let o = document.createElement('option');
+  o.value = i+1;
+  o.textContent = (i+1) + ' - ' + n;
+  sel.appendChild(o);
+});
+sel.value = 2;
+function loadSurah(){
+  let rec = document.getElementById('reciter').value;
+  let s = String(sel.value).padStart(3,'0');
+  let a = document.getElementById('quranAudio');
+  a.src = servers[rec] + s + '.mp3';
+  a.play().catch(()=>{});
+  a.onended = ()=>{
+    let nxt = parseInt(sel.value) + 1;
+    if(nxt <= 114){
+      sel.value = nxt;
+      loadSurah();
+    }
+  };
+}
+// ================================================================
+// التنقل بين الشاشات
+// ================================================================
+function goChoose(){
+  if(!document.getElementById('readCheck').checked){
+    alert('علم انك قرأت الدعاء الأول ❤️ ⭐');
+    return;
+  }
+  document.getElementById('duaScreen').classList.remove('active');
+  document.getElementById('chooseScreen').classList.add('active');
+  window.scrollTo(0,0);
+}
+function openScene(t){
+  document.getElementById('chooseScreen').classList.remove('active');
+  document.getElementById(t+'Scene').classList.add('active');
+  if(t==='rain'){
+    startRain('rainCanvas');
+    spawnTraffic();
+  }
+  window.scrollTo(0,0);
+}
+function back(){
+  document.querySelectorAll('.scene').forEach(s=>{
+    s.classList.remove('active');
+  });
+  document.getElementById('chooseScreen').classList.add('active');
+}
+// ================================================================
+// العربية - حارات وسرعة وبنزين
+// ================================================================
+let lane = 1;
+let lanes = [
+  8,
+  42,
+  72
+];
+let speed = 0;
+let fuel = 100;
+function moveCar(dir){
+  lane = Math.max(0,Math.min(2,lane+dir));
+  document.getElementById('myCar').style.left = lanes[lane] + '%';
+}
+function gas(){
+  if(fuel <= 5){
+    alert('⛽ البنزين خلص! فول الأول');
+    return;
+  }
+  speed = Math.min(120,speed+20);
+  fuel = Math.max(0,fuel-5);
+  updateDash();
+}
+function horn(){
+  alert('📯 بيييب! وسع يا عم!');
+}
+function updateDash(){
+  document.getElementById('speedText').textContent = speed;
+  document.getElementById('fuelText').textContent = fuel + '%';
+  document.getElementById('fuelBar').style.width = fuel + '%';
+  if(fuel < 20){
+    document.getElementById('fuelBar').style.background = 'red';
+  } else {
+    document.getElementById('fuelBar').style.background = '#00ff88';
+  }
+}
+setInterval(()=>{
+  if(speed > 0){
+    speed = Math.max(0,speed-2);
+    updateDash();
+  }
+},1000);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'){
+    moveCar(-1);
+  }
+  if(e.key==='ArrowRight'){
+    moveCar(1);
+  }
+  if(e.key==='ArrowUp'){
+    gas();
+  }
+});
+// ================================================================
+// الشارع - انت اللي بتغيره بس - مفيش اوتوماتيك خالص
+// ================================================================
+let currentStreet = "شارع الجمهورية";
+function changeStreet(name){
+  currentStreet = name;
+  alert('📍 انت دلوقتي في ' + name + ' يا بطل - بورسعيد');
+}
+// ================================================================
+// ليل ونهار
+// ================================================================
+let isNight = true;
+function toggleNight(){
+  isNight = !isNight;
+  if(isNight){
+    document.getElementById('nightLayer').style.background = 'rgba(0,0,30,.35)';
+    document.getElementById('dayNightPill').textContent = '🌙 ليل - الكشافات شغالة';
+  } else {
+    document.getElementById('nightLayer').style.background = 'rgba(255,220,100,.08)';
+    document.getElementById('dayNightPill').textContent = '☀️ نهار - الشمس طالعة';
+  }
+}
+// ================================================================
+// زحمة - عربيات بتنزل عليك
+// ================================================================
+function spawnTraffic(){
+  setInterval(()=>{
+    if(!document.getElementById('rainScene').classList.contains('active')){
+      return;
+    }
+    let road = document.getElementById('road');
+    let d = document.createElement('div');
+    d.className = 'traffic';
+    let l = lanes[Math.floor(Math.random()*3)];
+    d.style.left = l + '%';
+    d.style.top = '-180px';
+    d.innerHTML = '<img src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=400&auto=format&fit=crop"><div class="plate">ط س ع 1234</div>';
+    road.appendChild(d);
+    let top = -180;
+    let iv = setInterval(()=>{
+      top += 3;
+      d.style.top = top + 'px';
+      if(top > 700){
+        clearInterval(iv);
+        d.remove();
+      }
+    },28);
+  },2200);
+}
+// ================================================================
+// مطر حقيقي - Canvas
+// ================================================================
+function startRain(id){
+  let c = document.getElementById(id);
+  if(!c){
+    return;
+  }
+  c.width = innerWidth;
+  c.height = innerHeight;
+  let ctx = c.getContext('2d');
+  let drops = [];
+  for(let i=0;i<400;i++){
+    drops.push({
+      x: Math.random()*c.width,
+      y: Math.random()*c.height,
+      l: 14 + Math.random()*22,
+      s: 7 + Math.random()*9
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.strokeStyle = 'rgba(255,255,255,.6)';
+    ctx.lineWidth = 1;
+    drops.forEach(d=>{
+      ctx.beginPath();
+      ctx.moveTo(d.x,d.y);
+      ctx.lineTo(d.x-2,d.y+d.l);
+      ctx.stroke();
+      d.y += d.s;
+      if(d.y > c.height){
+        d.y = -20;
+        d.x = Math.random()*c.width;
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+// ================================================================
+// شرايط الصوت - مطر وقرآن وشارع ومساحات
+// ================================================================
+function setRainVol(v){
+  document.getElementById('rainVal').textContent = v + '%';
+  let a = document.getElementById('rainAudio');
+  a.volume = v/100;
+  if(v>0){
+    a.play().catch(()=>{});
+  }
+}
+function setQuranVol(v){
+  document.getElementById('quranVal').textContent = v + '%';
+  document.getElementById('quranAudio').volume = v/100;
+}
+function setBirdVol(v){
+  document.getElementById('birdVal').textContent = v + '%';
+  let b = document.getElementById('birdAudio');
+  b.volume = v/100;
+  if(v>0){
+    b.play().catch(()=>{});
+  }
+}
+function setWiperSpeed(v){
+  let w = document.getElementById('wiper');
+  let dur = '1s';
+  let txt = 'عادي';
+  if(v < 30){
+    dur = '2s';
+    txt = 'بطيء';
+  }
+  if(v >= 70){
+    dur = '0.4s';
+    txt = 'سريع جدا';
+  }
+  w.style.animationDuration = dur;
+  document.getElementById('wiperVal').textContent = txt;
+}
+// ================================================================
+// البستان - شمس ومطر وشروق
+// ================================================================
+function changeGarden(v){
+  let b = document.getElementById('gardenBadge');
+  if(v==='sun'){
+    b.textContent = '🌿 البستان - شمس + عصافير 🐦';
+    document.getElementById('sunBall').style.display = 'block';
+    document.getElementById('sunBall').style.background = '#ffd32a';
+    document.getElementById('sunriseLayer').style.display = 'none';
+    setBirdVol(70);
+  }
+  if(v==='rain'){
+    b.textContent = '🌿 البستان - مطر 🌧️';
+    document.getElementById('sunBall').style.display = 'none';
+    document.getElementById('sunriseLayer').style.display = 'none';
+    startRain('rainCanvas2');
+    setRainVol(80);
+  }
+  if(v==='sunrise'){
+    b.textContent = '🌿 البستان - شروق بعد الفجر 🌅';
+    document.getElementById('sunBall').style.display = 'block';
+    document.getElementById('sunBall').style.background = '#ff9a56';
+    document.getElementById('sunriseLayer').style.display = 'block';
+  }
+}
+// ================================================================
+// تايمر - ساعة وساعتين و3 ساعات
+// ================================================================
+let totalMin = 60;
+let remaining = 3600;
+let ti = null;
+function setTimer(m){
+  totalMin = +m;
+  remaining = totalMin*60;
+  document.getElementById('timerText').textContent = String(totalMin).padStart(2,'0') + ':00';
+}
+function startTimer(){
+  if(ti){
+    clearInterval(ti);
+  }
+  ti = setInterval(()=>{
+    if(remaining <= 0){
+      clearInterval(ti);
+      alert('🎉 عاش يا بطل خلصت مذاكرة!');
+      return;
+    }
+    remaining--;
+    let mm = Math.floor(remaining/60);
+    let ss = remaining % 60;
+    document.getElementById('timerText').textContent = String(mm).padStart(2,'0') + ':' + String(ss).padStart(2,'0');
+  },1000);
+  alert('بدأنا ' + totalMin + ' دقيقة تركيز 🔥');
+}
+// ================================================================
+// تشغيل اول مرة
+// ================================================================
+loadSurah();
+setRainVol(70);
+setQuranVol(80);
+updateDash();
+</script>
+</body>
+</html>
